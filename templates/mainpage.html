@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apple Ripeness and Quality Detection</title>
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <!-- Custom CSS -->
+  <style>
+    body {
+      /* Use the background image for the entire body */
+      background: url("{{ url_for('static', filename='smallapples.png') }}") no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+    header {
+      background: #d2c8bc;
+      height: 125px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      color: #fff;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+    header h1 {
+      font-size: 3rem;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+    }
+    /* Add a top margin to the main content so it isn't hidden under the fixed header */
+    .main-content {
+      margin-top: 150px;
+    }
+    .carousel-inner img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+    .section-title {
+      margin-top: 40px;
+      margin-bottom: 20px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 2rem;
+    }
+    .overview, .upload-section {
+      padding: 30px;
+      background: #d2c8bc;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      margin-bottom: 30px;
+      border-radius: 5px;
+    }
+    /* Optional: Smooth fade-in effect for carousels */
+    .carousel-item {
+      transition: opacity 1s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header Section -->
+  <header>
+    <h1>Apple Ripeness and Quality Detection</h1>
+  </header>
+  
+  <div class="container main-content">
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-warning mt-3" role="alert">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    
+    <!-- Section 1: Image Sliders -->
+    <div class="row">
+      <!-- Apple Ripe (Left Column) -->
+      <div class="col-md-4 mb-4">
+        <div id="carouselAppleRipe" class="carousel slide" data-ride="carousel" data-interval="3000">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img src="https://images.stockcake.com/public/5/4/d/54d48cd7-9ebd-4735-aba5-763a7ec62fd6_large/crisp-red-apple-stockcake.jpg" alt="Apple Ripe 1">
+            </div>
+            <div class="carousel-item">
+              <img src="https://images.pexels.com/photos/1510392/pexels-photo-1510392.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260" alt="Apple Ripe 2">
+            </div>
+            <div class="carousel-item">
+              <img src="https://png.pngtree.com/thumb_back/fw800/background/20230910/pngtree-beautiful-red-apple-with-a-green-leaf-image_13158360.png" alt="Apple Ripe 3">
+            </div>
+            <div class="carousel-item">
+              <img src="https://pbs.twimg.com/media/EZHY6uvUcAApJSF?format=jpg&name=4096x4096" alt="Apple Ripe 4">
+            </div>
+            <div class="carousel-item">
+              <img src="https://www.journee-mondiale.com/en/wp-content/uploads/2024/11/msg_01MinGgDnrCBszxGKctQ29Aa.webp" alt="Apple Ripe 5">
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Apple Partially Ripe (Middle Column) -->
+      <div class="col-md-4 mb-4">
+        <div id="carouselApplePartiallyRipe" class="carousel slide" data-ride="carousel" data-interval="3000">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img src="https://i0.wp.com/simplyhomeandhealth.com/wp-content/uploads/2024/02/1.png?resize=683%2C1024&ssl=1" alt="Apple Partially Ripe 1">
+            </div>
+            <div class="carousel-item">
+              <img src="https://img.freepik.com/premium-photo/unripe-apples-orchard-after-morning-rain-summer_996086-3183.jpg" alt="Apple Partially Ripe 2">
+            </div>
+            <div class="carousel-item">
+              <img src="https://live.staticflickr.com/319/20393393362_f0d48e9690_b.jpg" alt="Apple Partially Ripe 3">
+            </div>
+            <div class="carousel-item">
+              <img src="https://media.istockphoto.com/id/1414604693/photo/unripe-apple-fruits-on-a-tree-branch-in-the-garden-close-up-macro-bokeh.jpg?s=612x612&w=0&k=20&c=G40zlD6YrT4NCKS-Z0rqlWF9vNDcbWqSttuMa6Re1fI=" alt="Apple Partially Ripe 4">
+            </div>
+            <div class="carousel-item">
+              <img src="https://cdn.create.vista.com/api/media/small/82224090/stock-photo-apples-on-a-branch-ready-to-be-harvested" alt="Apple Partially Ripe 5">
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Apple Rot (Right Column) -->
+      <div class="col-md-4 mb-4">
+        <div id="carouselAppleRot" class="carousel slide" data-ride="carousel" data-interval="3000">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img src="https://www.theladders.com/wp-content/uploads/bad_apple_190607-470x470.jpg" alt="Apple Rot 1">
+            </div>
+            <div class="carousel-item">
+              <img src="https://i.pinimg.com/736x/94/56/88/94568803aca7430ee3d9412a9141a711.jpg" alt="Apple Rot 2">
+            </div>
+            <div class="carousel-item">
+              <img src="https://media.istockphoto.com/id/493648046/photo/old-dry-apple.jpg?s=612x612&w=0&k=20&c=SwwFifvHvIn6TeApxgcDfA9VTpeJIxQ9Gp6Ih1g53mA=" alt="Apple Rot 3">
+            </div>
+            <div class="carousel-item">
+              <img src="https://farmhouseguide.com/wp-content/uploads/2022/11/Rotten-apples-in-the-basket-on-the-table-ss221104-1024x597.jpg" alt="Apple Rot 4">
+            </div>
+            <div class="carousel-item">
+              <img src="https://images.assetsdelivery.com/compings_v2/alenazolot/alenazolot2206/alenazolot220600057.jpg" alt="Apple Rot 5">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Section 2: Project Overview -->
+    <div class="overview mt-5">
+      <h2 class="section-title">Project Overview</h2>
+      <p>
+        Welcome to the Apple Ripeness and Quality Detection project. This innovative solution leverages advanced machine learning & deep learning techniques to analyze images of apples and determine their quality and ripeness. Our model classifies apples into one of three categories: <strong>Apple Ripe</strong>, <strong>Apple Partially Ripe</strong>, and <strong>Apple Rot</strong>.
+      </p>
+      <p>
+        Designed with the needs of farmers, distributors, and retailers in mind, our system offers a fast and accurate assessment of apple quality. Explore the interactive image sliders above to view examples of each category, and try out our upload feature below for a real-time analysis.
+      </p>
+    </div>
+    
+    <!-- Section 3: Upload Image and Display Prediction -->
+    <div class="upload-section mt-5">
+      <h2 class="section-title">Upload an Apple Image</h2>
+      <form action="{{ url_for('predict') }}" method="POST" enctype="multipart/form-data" class="mt-3 text-center">
+        <div class="form-group">
+          <input type="file" name="file" class="form-control-file mx-auto d-block" required>
+        </div>
+        <div>
+          <button type="submit" class="btn btn-primary">Detect Quality</button>
+        </div>
+      </form>
+      {% if uploaded_image %}
+      <div class="result-section mt-4 text-center">
+        <h4>Uploaded Image:</h4>
+        <img src="{{ uploaded_image }}" alt="Uploaded Image" class="img-fluid" style="max-width: 400px; border: 2px solid #ccc; border-radius: 5px;">
+        {% if prediction %}
+          <h4 class="mt-3">Prediction: <strong>{{ prediction }}</strong></h4>
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+  
+  <!-- jQuery, Popper.js, and Bootstrap JS -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
